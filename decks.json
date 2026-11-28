@@ -1,0 +1,105 @@
+
+{
+    "decks": [
+        {
+            "name": "Python",
+            "questions": [
+                {
+                    "text": "What is the extension of a Python file?",
+                    "choices": ["A) .java", "B) .py", "C) .cpp", "D) .html"],
+                    "answer": "B"
+                },
+                {
+                    "text": "Which keyword is used to define a function?",
+                    "answer": "def"
+                },
+                {
+                    "text": "Which data type stores True or False?",
+                    "choices": ["A) int", "B) str", "C) bool", "D) list"],
+                    "answer": "C"
+                },
+                {
+                    "text": "Which symbol is used for comments in Python?",
+                    "answer": "#"
+                },
+                {
+                    "text": "Which function is used to display output?",
+                    "answer": "print"
+                },
+                {
+                    "text": "Which keyword is used for loops?",
+                    "answer": "for"
+                },
+                {
+                    "text": "Which data structure stores key-value pairs?",
+                    "choices": ["A) List", "B) Tuple", "C) Dictionary", "D) String"],
+                    "answer": "C"
+                },
+                {
+                    "text": "Which function finds the length of a list?",
+                    "answer": "len"
+                },
+                {
+                    "text": "Which keyword is used to handle exceptions?",
+                    "answer": "try"
+                },
+                {
+                    "text": "Which operator is used for equality comparison?",
+                    "choices": ["A) =", "B) !=", "C) ==", "D) >="],
+                    "answer": "C"
+                }
+            ]
+        },
+        {
+            "name": "DSA",
+            "questions": [
+                {
+                    "text": "Which data structure follows LIFO?",
+                    "choices": ["A) Queue", "B) Stack", "C) Array", "D) Tree"],
+                    "answer": "B"
+                },
+                {
+                    "text": "Which data structure follows FIFO?",
+                    "choices": ["A) Stack", "B) Tree", "C) Queue", "D) Graph"],
+                    "answer": "C"
+                },
+                {
+                    "text": "Which data structure uses nodes and links?",
+                    "answer": "Linked List"
+                },
+                {
+                    "text": "Which algorithm is used for searching in a sorted array?",
+                    "choices": ["A) Linear Search", "B) Binary Search", "C) Bubble Sort", "D) Selection Sort"],
+                    "answer": "B"
+                },
+                {
+                    "text": "What is the full form of DSA?",
+                    "answer": "Data Structures and Algorithms"
+                },
+                {
+                    "text": "Which data structure is used in recursion?",
+                    "choices": ["A) Queue", "B) Stack", "C) Array", "D) Graph"],
+                    "answer": "B"
+                },
+                {
+                    "text": "Which traversal visits the root node first?",
+                    "answer": "Preorder"
+                },
+                {
+                    "text": "Which sorting algorithm repeatedly compares adjacent elements?",
+                    "choices": ["A) Merge Sort", "B) Quick Sort", "C) Bubble Sort", "D) Binary Search"],
+                    "answer": "C"
+                },
+                {
+                    "text": "What is the time complexity of linear search in the worst case?",
+                    "answer": "O(n)"
+                },
+                {
+                    "text": "Which data structure represents hierarchical data?",
+                    "choices": ["A) Stack", "B) Queue", "C) Tree", "D) Array"],
+                    "answer": "C"
+                }
+            ]
+        }
+    ]
+}
