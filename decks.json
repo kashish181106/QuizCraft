@@ -1,4 +1,3 @@
-
 {
     "decks": [
         {
@@ -6,7 +5,12 @@
             "questions": [
                 {
                     "text": "What is the extension of a Python file?",
-                    "choices": ["A) .java", "B) .py", "C) .cpp", "D) .html"],
+                    "choices": [
+                        "A) .java",
+                        "B) .py",
+                        "C) .cpp",
+                        "D) .html"
+                    ],
                     "answer": "B"
                 },
                 {
@@ -15,7 +19,12 @@
                 },
                 {
                     "text": "Which data type stores True or False?",
-                    "choices": ["A) int", "B) str", "C) bool", "D) list"],
+                    "choices": [
+                        "A) int",
+                        "B) str",
+                        "C) bool",
+                        "D) list"
+                    ],
                     "answer": "C"
                 },
                 {
@@ -32,7 +41,12 @@
                 },
                 {
                     "text": "Which data structure stores key-value pairs?",
-                    "choices": ["A) List", "B) Tuple", "C) Dictionary", "D) String"],
+                    "choices": [
+                        "A) List",
+                        "B) Tuple",
+                        "C) Dictionary",
+                        "D) String"
+                    ],
                     "answer": "C"
                 },
                 {
@@ -45,7 +59,12 @@
                 },
                 {
                     "text": "Which operator is used for equality comparison?",
-                    "choices": ["A) =", "B) !=", "C) ==", "D) >="],
+                    "choices": [
+                        "A) =",
+                        "B) !=",
+                        "C) ==",
+                        "D) >="
+                    ],
                     "answer": "C"
                 }
             ]
@@ -55,12 +74,22 @@
             "questions": [
                 {
                     "text": "Which data structure follows LIFO?",
-                    "choices": ["A) Queue", "B) Stack", "C) Array", "D) Tree"],
+                    "choices": [
+                        "A) Queue",
+                        "B) Stack",
+                        "C) Array",
+                        "D) Tree"
+                    ],
                     "answer": "B"
                 },
                 {
                     "text": "Which data structure follows FIFO?",
-                    "choices": ["A) Stack", "B) Tree", "C) Queue", "D) Graph"],
+                    "choices": [
+                        "A) Stack",
+                        "B) Tree",
+                        "C) Queue",
+                        "D) Graph"
+                    ],
                     "answer": "C"
                 },
                 {
@@ -69,7 +98,12 @@
                 },
                 {
                     "text": "Which algorithm is used for searching in a sorted array?",
-                    "choices": ["A) Linear Search", "B) Binary Search", "C) Bubble Sort", "D) Selection Sort"],
+                    "choices": [
+                        "A) Linear Search",
+                        "B) Binary Search",
+                        "C) Bubble Sort",
+                        "D) Selection Sort"
+                    ],
                     "answer": "B"
                 },
                 {
@@ -78,7 +112,12 @@
                 },
                 {
                     "text": "Which data structure is used in recursion?",
-                    "choices": ["A) Queue", "B) Stack", "C) Array", "D) Graph"],
+                    "choices": [
+                        "A) Queue",
+                        "B) Stack",
+                        "C) Array",
+                        "D) Graph"
+                    ],
                     "answer": "B"
                 },
                 {
@@ -87,7 +126,12 @@
                 },
                 {
                     "text": "Which sorting algorithm repeatedly compares adjacent elements?",
-                    "choices": ["A) Merge Sort", "B) Quick Sort", "C) Bubble Sort", "D) Binary Search"],
+                    "choices": [
+                        "A) Merge Sort",
+                        "B) Quick Sort",
+                        "C) Bubble Sort",
+                        "D) Binary Search"
+                    ],
                     "answer": "C"
                 },
                 {
@@ -96,8 +140,68 @@
                 },
                 {
                     "text": "Which data structure represents hierarchical data?",
-                    "choices": ["A) Stack", "B) Queue", "C) Tree", "D) Array"],
+                    "choices": [
+                        "A) Stack",
+                        "B) Queue",
+                        "C) Tree",
+                        "D) Array"
+                    ],
                     "answer": "C"
+                }
+            ]
+        },
+        {
+            "name": "Online General Knowledge - Easy",
+            "questions": [
+                {
+                    "text": "Which of these is NOT the name of an album released by English singer-songwriter Adele?",
+                    "answer": "A",
+                    "choices": [
+                        "A. 12",
+                        "B. 21",
+                        "C. 25",
+                        "D. 19"
+                    ]
+                },
+                {
+                    "text": "What Ultimate does Makoto Naegi, protagonist of Danganronpa: Trigger Happy Havoc, have? ",
+                    "answer": "A",
+                    "choices": [
+                        "A. Ultimate Lucky Student",
+                        "B. Ultimate Runner",
+                        "C. Ultimate Detective",
+                        "D. Ultimate Unlucky Student"
+                    ]
+                },
+                {
+                    "text": "Which painting was not made by Vincent Van Gogh?",
+                    "answer": "B",
+                    "choices": [
+                        "A. Bedroom In Arles",
+                        "B. The Ninth Wave",
+                        "C. Starry Night",
+                        "D. Caf\u00e9 Terrace at Night"
+                    ]
+                },
+                {
+                    "text": "Who won the premier league title in the 2015-2016 season following a fairy tale run?",
+                    "answer": "D",
+                    "choices": [
+                        "A. Tottenham Hotspur",
+                        "B. Watford",
+                        "C. Stoke City",
+                        "D. Leicester City"
+                    ]
+                },
+                {
+                    "text": "Which Final Fantasy game consisted of a female-only cast of party members?",
+                    "answer": "B",
+                    "choices": [
+                        "A. Final Fantasy V",
+                        "B. Final Fantasy X-2",
+                        "C. Final Fantasy IX",
+                        "D. Final Fantasy XIII-2"
+                    ]
                 }
             ]
         }

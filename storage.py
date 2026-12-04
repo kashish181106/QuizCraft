@@ -35,3 +35,38 @@ def save_progress(progress):
 
     with open(file_path, "w", encoding="utf-8") as file:
         json.dump(progress, file, indent=4)
+
+
+def save_deck(deck):
+    file_path = BASE_DIR / "decks.json"
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    new_deck = {
+        "name": deck.name,
+        "questions": [
+            {
+                "text": question.text,
+                "answer": question.answer,
+                "choices": question.choices
+            }
+            for question in deck.questions
+        ]
+    }
+
+    # Check for duplicate deck names
+    if any(
+        existing["name"].lower() == deck.name.lower()
+        for existing in data["decks"]
+    ):
+        print("A deck with this name already exists!")
+        return False
+
+    data["decks"].append(new_deck)
+
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4)
+
+    print(f"Deck '{deck.name}' saved successfully!")
+    return True

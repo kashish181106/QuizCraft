@@ -1,5 +1,7 @@
+
 from datetime import datetime
 import random
+
 
 class Question:
     def __init__(self, text, answer, choices=None):
@@ -12,7 +14,6 @@ class Question:
             return user_answer.strip().upper() == self.answer.upper()
 
         return user_answer.strip().lower() == self.answer.strip().lower()
-
 
 
 class Deck:
@@ -28,27 +29,31 @@ class Deck:
         ]
 
 
-
 class QuizSession:
     def __init__(self, deck):
         self.deck = deck
 
-    def run(self):
+    def run(self, count=None):
         all_questions = self.deck.questions
 
         print(f"\nTotal available questions: {len(all_questions)}")
 
-        while True:
-            try:
-                count = int(input("How many questions do you want to attempt? "))
+        if count is None:
+            while True:
+                try:
+                    count = int(input("How many questions do you want to attempt? "))
 
-                if 1 <= count <= len(all_questions):
-                    break
+                    if 1 <= count <= len(all_questions):
+                        break
 
-                print(f"Choose between 1 and {len(all_questions)}.")
+                    print(f"Choose between 1 and {len(all_questions)}.")
 
-            except ValueError:
-                print("Please enter a valid number!")
+                except ValueError:
+                    print("Please enter a valid number!")
+
+        elif not 1 <= count <= len(all_questions):
+            print("Invalid question count!")
+            return None
 
         selected_questions = random.sample(all_questions, count)
 
@@ -84,6 +89,3 @@ class QuizSession:
         print(f"\nYour Score: {score}/{total}")
 
         return result
-
-
-    
