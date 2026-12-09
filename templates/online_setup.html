@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizCraft | Online Quiz</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">🎯 QuizCraft</a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Dashboard</a>
+
+            <a href="{{ url_for('stats') }}">My Statistics</a>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch theme"
+                aria-pressed="false"
+            >
+                🌙 Dark Mode
+            </button>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-button">
+                    Logout ↗
+                </button>
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <section class="quiz-header">
+
+            <span class="eyebrow">
+                EXPLORE AND LEARN
+            </span>
+
+            <h1>Online Quiz 🌐</h1>
+
+            <p>
+                Challenge yourself with fresh questions
+                from different categories.
+            </p>
+
+        </section>
+
+
+        <!-- QUIZ SETUP FORM -->
+        <section class="quiz-card">
+
+            <div class="question-content">
+
+                <span class="question-label">
+                    CUSTOMIZE YOUR QUIZ
+                </span>
+
+                <h2>Choose Your Quiz Settings</h2>
+
+                <p>
+                    Select a category, difficulty and number
+                    of questions to get started.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('online_quiz') }}"
+                  class="answer-form">
+
+                <!-- CATEGORY -->
+                <label for="category">
+                    Select Category
+                </label>
+
+                <select name="category" id="category" required>
+
+                    {% for category, category_id in categories.items() %}
+
+                        <option value="{{ category }}">
+                            {{ category }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <!-- DIFFICULTY -->
+                <label for="difficulty">
+                    Select Difficulty
+                </label>
+
+                <select name="difficulty" id="difficulty" required>
+
+                    <option value="easy">Easy</option>
+
+                    <option value="medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="hard">Hard</option>
+
+                </select>
+
+
+                <!-- NUMBER OF QUESTIONS -->
+                <label for="amount">
+                    Number of Questions
+                </label>
+
+                <select name="amount" id="amount" required>
+
+                    <option value="5">5 Questions</option>
+
+                    <option value="10" selected>
+                        10 Questions
+                    </option>
+
+                    <option value="15">15 Questions</option>
+
+                    <option value="20">20 Questions</option>
+
+                </select>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="submit-button">
+                    Start Online Quiz →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- INFORMATION SECTION -->
+        <section class="bottom-banner">
+
+            <div>
+
+                <h2>Ready for a New Challenge? 🚀</h2>
+
+                <p>
+                    Test your knowledge, improve your skills
+                    and track your learning progress.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 QuizCraft. Learn. Practice. Excel.
+        </p>
+
+    </footer>
+
+
+    <!-- THEME JAVASCRIPT -->
+    <script>
+
+        const themeButton =
+            document.getElementById("theme-toggle");
+
+        const savedTheme =
+            localStorage.getItem("quizcraft-theme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        function updateThemeButton() {
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            themeButton.textContent =
+                isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+            themeButton.setAttribute(
+                "aria-pressed",
+                String(isDark)
+            );
+
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "quizcraft-theme",
+                isDark ? "dark" : "light"
+            );
+
+            updateThemeButton();
+
+        });
+
+    </script>
+
+</body>
+</html>

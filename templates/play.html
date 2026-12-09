@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizCraft | Playing Quiz</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">🎯 QuizCraft</a>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="{{ url_for('stats') }}">Statistics</a>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch theme"
+                aria-pressed="false"
+            >
+                🌙 Dark Mode
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN QUIZ CONTENT -->
+    <main class="container">
+
+        <section class="quiz-header">
+
+            <span class="eyebrow">
+                QUIZ IN PROGRESS
+            </span>
+
+            <h1>{{ deck.name }}</h1>
+
+            <p>
+                Focus, think carefully and choose your answer!
+            </p>
+
+        </section>
+
+
+        <section class="quiz-card">
+
+            <!-- PROGRESS INFORMATION -->
+            <div class="quiz-progress-info">
+
+                <span>
+                    QUESTION {{ question_number }}
+                </span>
+
+                <span>
+                    {{ question_number }} / {{ total }}
+                </span>
+
+            </div>
+
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-track">
+
+                <div
+                    class="progress-fill"
+                    style="width: {{ (question_number / total * 100)|round }}%;"
+                >
+                </div>
+
+            </div>
+
+
+            <!-- QUESTION -->
+            <div class="question-content">
+
+                <span class="question-label">
+                    YOUR QUESTION
+                </span>
+
+                <h2>{{ question.text }}</h2>
+
+            </div>
+
+
+            <!-- ANSWER FORM -->
+            <form method="POST" class="answer-form">
+
+                {% if question.choices %}
+
+                    <div class="answer-options">
+
+                        {% for choice in question.choices %}
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="radio"
+                                    name="answer"
+                                    value="{{ choice[0] }}"
+                                    required
+                                >
+
+                                <span>{{ choice }}</span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <input
+                        type="text"
+                        name="answer"
+                        placeholder="Type your answer here..."
+                        required
+                    >
+
+                {% endif %}
+
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                >
+                    Submit Answer →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- QUIZ NOTE -->
+        <p class="quiz-note">
+            💡 Take your time and choose your answer carefully.
+        </p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 QuizCraft. Learn. Practice. Excel.
+        </p>
+    </footer>
+
+
+    <!-- THEME JAVASCRIPT -->
+    <script>
+
+        const themeButton =
+            document.getElementById("theme-toggle");
+
+        function updateThemeButton() {
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            themeButton.textContent =
+                isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+            themeButton.setAttribute(
+                "aria-pressed",
+                String(isDark)
+            );
+
+        }
+
+        const savedTheme =
+            localStorage.getItem("quizcraft-theme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "quizcraft-theme",
+                isDark ? "dark" : "light"
+            );
+
+            updateThemeButton();
+
+        });
+
+    </script>
+
+</body>
+</html>
+

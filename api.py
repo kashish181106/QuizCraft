@@ -1,4 +1,5 @@
 
+
 import requests
 import html
 import random
@@ -6,7 +7,7 @@ import random
 from models import Question
 
 
-def fetch_questions(amount, difficulty=None):
+def fetch_questions(amount, difficulty=None, category=None):
 
     url = "https://opentdb.com/api.php"
 
@@ -16,24 +17,36 @@ def fetch_questions(amount, difficulty=None):
     }
 
     if difficulty:
-        params["difficulty"] = difficulty
+        params["difficulty"] = difficulty.lower()
+
+    if category:
+        params["category"] = int(category)
 
     try:
-        response = requests.get(url, params=params, timeout=10)
+        response = requests.get(
+            url,
+            params=params,
+            timeout=10
+        )
+
         response.raise_for_status()
 
         data = response.json()
 
         if data.get("response_code") != 0:
-            print("Unable to fetch questions. Please try again.")
             return None
 
         questions = []
 
         for item in data["results"]:
 
-            question_text = html.unescape(item["question"])
-            correct_answer = html.unescape(item["correct_answer"])
+            question_text = html.unescape(
+                item["question"]
+            )
+
+            correct_answer = html.unescape(
+                item["correct_answer"]
+            )
 
             incorrect_answers = [
                 html.unescape(answer)
@@ -44,7 +57,9 @@ def fetch_questions(amount, difficulty=None):
 
             random.shuffle(choices)
 
-            answer_letter = chr(65 + choices.index(correct_answer))
+            answer_letter = chr(
+                65 + choices.index(correct_answer)
+            )
 
             formatted_choices = [
                 f"{chr(65 + i)}. {choice}"
@@ -62,13 +77,10 @@ def fetch_questions(amount, difficulty=None):
         return questions
 
     except requests.exceptions.Timeout:
-        print("Request timed out. Please try again.")
+        return None
 
     except requests.exceptions.RequestException:
-        print("Network error. Please check your internet connection.")
+        return None
 
     except (ValueError, KeyError, TypeError):
-        print("Invalid response received from the API.")
-
-    return None
-
+        return None

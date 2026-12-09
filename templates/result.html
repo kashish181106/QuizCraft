@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizCraft | Quiz Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="/" class="brand">🎯 QuizCraft</a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Dashboard</a>
+
+            <a href="{{ url_for('stats') }}">My Statistics</a>
+
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch theme"
+                aria-pressed="false"
+            >
+                🌙 Dark Mode
+            </button>
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <button type="submit" class="logout-button">
+                    Logout ↗
+                </button>
+            </form>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MAIN RESULT CONTENT -->
+    <main class="container result-container">
+
+        <!-- RESULT HERO -->
+        <section class="result-hero">
+
+            <div class="result-icon">🏆</div>
+
+            <span class="eyebrow">
+                QUIZ COMPLETED
+            </span>
+
+            <h1>
+
+                {% if total > 0 and score == total %}
+                    Perfect Score!
+
+                {% elif total > 0 and score / total >= 0.7 %}
+                    Excellent Work!
+
+                {% elif total > 0 and score / total >= 0.4 %}
+                    Good Effort!
+
+                {% else %}
+                    Keep Practising!
+                {% endif %}
+
+            </h1>
+
+            <p>
+                Great effort, {{ username }}!
+                Here's your performance summary.
+            </p>
+
+
+            <!-- SCORE -->
+            <div class="result-score">
+
+                <strong>
+                    {{ score }}/{{ total }}
+                </strong>
+
+                <span>Your Score</span>
+
+            </div>
+
+
+            <!-- ACCURACY -->
+            <div class="result-percentage">
+
+                {% if total > 0 %}
+                    {{ ((score / total) * 100)|round(1) }}% Accuracy
+                {% else %}
+                    0% Accuracy
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ANSWER REVIEW -->
+        <section class="mistakes-section">
+
+            <h2>Review Your Answers</h2>
+
+            {% if mistakes %}
+
+                {% for mistake in mistakes %}
+
+                    <article class="mistake-card">
+
+                        <span class="mistake-label">
+                            Incorrect Answer
+                        </span>
+
+                        <h3>
+                            {{ loop.index }}. {{ mistake.question }}
+                        </h3>
+
+                        <p>
+                            <strong>Correct answer:</strong>
+                            {{ mistake.correct_answer }}
+                        </p>
+
+                    </article>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="perfect-message">
+
+                    <span>✨</span>
+
+                    <h3>All answers correct!</h3>
+
+                    <p>
+                        You answered every question correctly.
+                        Amazing work!
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- RESULT ACTIONS -->
+        <section class="result-actions">
+
+            <a
+                href="{{ url_for('home') }}"
+                class="deck-button"
+            >
+                Back to Dashboard →
+            </a>
+
+            <a
+                href="{{ url_for('stats') }}"
+                class="secondary-button"
+            >
+                View My Statistics
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 QuizCraft. Learn. Practice. Excel.
+        </p>
+    </footer>
+
+
+    <!-- THEME JAVASCRIPT -->
+    <script>
+
+        const themeButton =
+            document.getElementById("theme-toggle");
+
+        function updateThemeButton() {
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            themeButton.textContent =
+                isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+            themeButton.setAttribute(
+                "aria-pressed",
+                String(isDark)
+            );
+
+        }
+
+        const savedTheme =
+            localStorage.getItem("quizcraft-theme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark-mode");
+
+            const isDark =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "quizcraft-theme",
+                isDark ? "dark" : "light"
+            );
+
+            updateThemeButton();
+
+        });
+
+    </script>
+
+</body>
+</html>

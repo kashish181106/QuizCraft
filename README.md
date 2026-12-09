@@ -1,121 +1,197 @@
-# QuizCraft: Flashcard & Quiz Trainer
 
-## About the Project
+# 🎯 QuizCraft – Personal Quiz & Learning Platform
 
-QuizCraft is a beginner-friendly Python quiz application that allows users to test and improve their knowledge through different quiz decks. It supports multiple-choice and typed-answer questions, fetches new questions from the Open Trivia Database API, and saves player progress using JSON files.
+A web-based quiz application built with Python and Flask that helps users test their knowledge, practice different subjects, and track their learning progress.
 
-## Features
+QuizCraft combines locally stored quiz decks with fresh questions fetched from the Open Trivia Database API. It also provides user authentication, personalized statistics, and a responsive web interface.
 
-### Quiz System
-- Provides separate Python and DSA quiz decks.
-- Supports multiple-choice and typed-answer questions.
-- Allows users to choose the number of questions per attempt.
-- Displays questions in random order.
-- Checks answers and displays correct answers for incorrect attempts.
-- Calculates and displays the final score.
+---
 
-### Player Progress Tracking
-- Saves player results automatically using JSON.
-- Maintains separate progress for different players.
-- Tracks total attempts and best scores for each deck.
-- Stores quiz attempt history.
+## 🚀 Features
 
-### Online Quiz (Week 3)
+### 🔐 User Authentication
+- User registration and login system.
+- Secure password hashing using Werkzeug.
+- Individual user sessions.
+- Logout functionality.
+- SQLite database for storing user accounts.
+
+### 📚 Local Quiz System
+- Separate Python and DSA quiz decks.
+- Multiple-choice and typed-answer questions.
+- Randomized question order.
+- One question displayed at a time.
+- Automatic answer checking.
+- Final score and incorrect-answer review.
+
+### 🌐 Online Quiz System
 - Fetches fresh questions using the Open Trivia Database API.
-- Allows users to select the number of online questions.
-- Supports Easy, Medium, and Hard difficulty levels.
-- Displays multiple-choice questions with shuffled options.
-- Automatically decodes HTML entities in API questions and answers.
-- Handles API errors, network issues, and request timeouts.
-- Saves online quiz results in player progress.
-- Allows users to save online quiz rounds as new decks for offline practice.
+- Supports multiple quiz categories.
+- Easy, Medium, and Hard difficulty levels.
+- Custom question selection (5–20 questions).
+- Randomized answer options.
+- HTML entity decoding.
+- Handles network errors and request timeouts.
 
-## Technologies Used
+### 📊 Personal Statistics
+- Saves quiz attempts automatically.
+- Tracks scores for individual users.
+- Maintains quiz attempt history.
+- Displays personal quiz performance.
 
-- Python
-- Object-Oriented Programming (OOP)
-- Classes and Objects
-- JSON File Handling
-- REST API Integration
-- Open Trivia Database API
-- Requests Library
-- HTML Entity Decoding
-- Lists and Dictionaries
-- Functions and Loops
-- Random Module
-- Exception Handling
+### 🎨 Web Interface
+- Flask-powered web application.
+- Responsive dashboard.
+- Login and registration pages.
+- Interactive quiz interface.
+- Result and statistics pages.
+- Custom CSS styling.
 
-## Project Structure
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Flask | Web application framework |
+| HTML5 | Webpage structure |
+| CSS3 | Styling and responsive design |
+| SQLite | User account database |
+| JSON | Quiz decks and progress storage |
+| Requests | API integration |
+| OpenTDB API | Online quiz questions |
+| Werkzeug | Password hashing |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
+
+---
+
+## 📂 Project Structure
 
 ```text
 QuizCraft/
 │
+├── app.py
 ├── main.py
 ├── models.py
 ├── storage.py
+├── auth.py
 ├── api.py
+│
 ├── decks.json
 ├── progress.json
 ├── questions.txt
+├── users.db
+│
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── online_setup.html
+│   ├── play.html
+│   ├── result.html
+│   └── stats.html
+│
+├── static/
+│   └── style.css
+│
+├── test_api.py
+├── test_models.py
 ├── README.md
 └── .gitignore
 ```
 
-## File Description
+---
 
-- **main.py:** Handles the main menu, quiz execution, online quiz functionality, and player interaction.
-- **models.py:** Contains Question, Deck, and QuizSession classes.
-- **storage.py:** Handles loading quiz decks, saving new decks, and managing player progress.
-- **api.py:** Connects to the Open Trivia Database API, fetches questions, processes responses, and handles API errors.
-- **decks.json:** Stores Python, DSA, and user-saved quiz decks.
-- **progress.json:** Stores player quiz history, scores, and statistics.
-- **questions.txt:** Contains the original Week 1 quiz questions.
-- **.gitignore:** Specifies files and folders that should not be tracked by Git.
+## ⚙️ Installation and Setup
 
-## Installation
-
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Make sure Python is installed.
-4. Install the required library:
+### 1. Clone the Repository
 
 ```bash
-pip install requests
+git clone https://github.com/kashish181106/QuizCraft.git
 ```
 
-## How to Run
-
-Open the terminal in the project folder and execute:
+### 2. Open the Project Folder
 
 ```bash
-python main.py
+cd QuizCraft
 ```
 
-## How to Play
+### 3. Install Dependencies
 
-1. Enter your name.
-2. Choose an option from the main menu.
+```bash
+pip install flask requests pytest
+```
 
-### Play Quiz
-- Select a local quiz deck such as Python or DSA.
-- Choose the number of questions.
-- Answer the questions and view your score.
+### 4. Run the Application
 
-### View My Stats
-- Check your total attempts.
-- View your best scores.
-- Track your quiz performance.
+```bash
+python -m flask --app app run --debug
+```
 
-### Online Quiz
-- Select the Online Quiz option.
-- Enter the number of questions.
-- Choose a difficulty level: Easy, Medium, or Hard.
-- Answer the fetched questions.
-- View your final score.
-- Choose whether to save the online round as a new deck.
-- Play the saved deck later in offline mode.
+### 5. Open QuizCraft
 
-## API Used
+Visit the following address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+Register a new account and log in to start using QuizCraft.
+
+---
+
+## 🎮 How to Use
+
+### 1. Register and Login
+- Create an account using a username, email, and password.
+- Log in to access your personal dashboard.
+
+### 2. Play Local Quizzes
+- Select an available quiz deck.
+- Answer questions one at a time.
+- View your final score and incorrect answers.
+
+### 3. Play Online Quizzes
+- Open the Online Quiz section.
+- Select a category.
+- Choose Easy, Medium, or Hard.
+- Select the number of questions.
+- Start the quiz and answer the fetched questions.
+
+### 4. View Personal Statistics
+- Open My Statistics.
+- Review previous quiz attempts.
+- Track scores and performance.
+
+### 5. Logout
+- Securely end your current session using the Logout option.
+
+---
+
+## 🧪 Running Tests
+
+QuizCraft includes automated tests using pytest.
+
+Run the test suite:
+
+```bash
+python -m pytest -v
+```
+
+The tests cover:
+- API response processing.
+- HTML entity decoding.
+- Typed-answer validation.
+- Multiple-choice answer validation.
+- Quiz deck loading.
+
+The API test uses a mocked response, so it does not require a real API request.
+
+---
+
+## 🌍 API Integration
 
 **Open Trivia Database (OpenTDB)**
 
@@ -127,8 +203,36 @@ API Endpoint:
 https://opentdb.com/api.php
 ```
 
-The application uses the OpenTDB API to fetch multiple-choice quiz questions in JSON format.
+QuizCraft uses the OpenTDB REST API to retrieve multiple-choice questions in JSON format.
 
-## Developer
+---
 
-Created by Kashish as part of the SkillMe Python Development Internship.
+## 💡 Learning Outcomes
+
+Through QuizCraft, I worked with:
+
+- Python Object-Oriented Programming.
+- Flask routing and web development.
+- User authentication and session management.
+- SQLite database operations.
+- JSON file handling and data persistence.
+- REST API integration.
+- Exception handling.
+- HTML and CSS.
+- Automated testing with pytest.
+- Git and GitHub.
+
+---
+
+## 👩‍💻 Developer
+
+**Kashish**
+
+Developed as part of the SkillMe Python Development Internship.
+
+GitHub Repository:  
+https://github.com/kashish181106/QuizCraft
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
