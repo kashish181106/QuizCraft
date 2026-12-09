@@ -1,4 +1,5 @@
 
+
 from flask import (
     Flask,
     render_template,
@@ -14,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 from types import SimpleNamespace
 
+import os
 import random
 import re
 import json
@@ -34,7 +36,10 @@ from api import fetch_questions
 
 app = Flask(__name__)
 
-app.secret_key = "quizcraft-week4-secret-key"
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "local-development-only-change-me"
+)
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
